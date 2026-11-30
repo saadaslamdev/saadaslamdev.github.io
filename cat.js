@@ -24,6 +24,7 @@ var Cat = (function () {
     tools:      'Config without rebuilds? Finally, a tweak that does not need me to knock something over.',
     websites:   'He builds websites too. I built a hairball once. Different skillset.',
     arcade:     'The arcade! Press a button. Go on. I dare you. I will watch.',
+    tuning:     'Sliders! Nerf the enemies. Buff the cat. For balance.',
     experience: 'Five years of shipping live games. I have shipped a hairball. Less impressive.',
     contact:    'Hire him! If you do, I get treats. Allegedly.'
   };
@@ -79,7 +80,7 @@ var Cat = (function () {
     root.querySelector('.cat-body').addEventListener('click', function () { wake(); toggleMenu(); });
     menu.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) act(b.dataset.a); });
     call.addEventListener('click', function () { gone = false; ss('cat.gone', '0'); root.hidden = false; call.hidden = true; say('Miss me? I was in a sunbeam. Do not tell anyone.'); });
-    document.addEventListener('pointerdown', function (e) { if (!menu.hidden && !root.contains(e.target)) closeMenu(); });
+    document.addEventListener('pointerdown', function (e) { if (!root.contains(e.target)) { closeMenu(); stopTour(); } });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
 
     // eyes follow the pointer
@@ -155,25 +156,48 @@ var Cat = (function () {
   function wakeSoft() { if (asleep) wake(); else resetIdle(); }
 
   var TOUR = [
-    ['right', 'Stop one: the numbers. 1M+ downloads on El Patron, 20,000+ players on Tollan.'],
-    ['games', 'Stop two: the games he shipped. Icons, dates, a lot of tapping.'],
-    ['tools', 'Stop three: the systems behind live games. Combat, config, backends.'],
-    ['websites', 'Stop four: sites he built for real clients. Click through, they are live.'],
-    ['arcade', 'Stop five: the arcade. Mini-games, because he is a gameplay engineer, obviously.'],
-    ['experience', 'Stop six: the work history. Long. Impressive. No cat-related incidents.'],
-    ['contact', 'Final stop: say hi. Tell him Marmalade sent you.']
+    ['.stat-strip', 'Stop one: the numbers. 1M+ downloads on El Patron, 20,000+ players on Tollan.'],
+    ['#games .era', 'Stop two: the games he shipped. Click an icon for the full story.'],
+    ['#tools .tool', 'Stop three: the systems behind live games. Combat, config, backends.'],
+    ['#tuning .tune', 'Stop four: a live tuning demo. Move a slider. Break the game. It is fine.'],
+    ['#websites .tools', 'Stop five: sites he built for real clients. They are live, go click.'],
+    ['#arcade .tools', 'Stop six: the arcade. Mini-games, because he is a gameplay engineer, obviously.'],
+    ['#experience .role', 'Stop seven: the work history. Long. Impressive. No cat-related incidents.'],
+    ['.close-cta', 'Final stop: say hi. Tell him Marmalade sent you.']
   ];
-  var tourI = 0;
+  var tourI = 0, spot = null, spotEl = null, spotRaf = 0;
+  function trackSpot() {
+    spotRaf = 0;
+    if (!touring || !spotEl) return;
+    var r = spotEl.getBoundingClientRect(), pad = 10;
+    spot.style.left = (r.left - pad) + 'px'; spot.style.top = (r.top - pad) + 'px';
+    spot.style.width = (r.width + pad * 2) + 'px'; spot.style.height = (r.height + pad * 2) + 'px';
+    spotRaf = requestAnimationFrame(trackSpot);
+  }
+  function showSpot(el) {
+    if (!spot) { spot = document.createElement('div'); spot.className = 'spot'; spot.setAttribute('aria-hidden', 'true'); document.body.appendChild(spot); }
+    spotEl = el;
+    // a target taller than most of the screen would dim everything: spotlight its section heading instead
+    if (el.getBoundingClientRect().height > innerHeight * 0.78) { var sec = el.closest('section'), h = sec && sec.querySelector('.band-title'); if (h) spotEl = h; }
+    spot.style.transition = reduce ? 'none' : '';
+    spot.classList.add('is-on'); if (!spotRaf) spotRaf = requestAnimationFrame(trackSpot);
+  }
+  function hideSpot() { spotEl = null; if (spot) spot.classList.remove('is-on'); }
   function tourStep() {
     if (!touring) return;
-    if (tourI >= TOUR.length) { touring = false; return; }
-    var s = TOUR[tourI++], el = document.getElementById(s[0]);
-    if (el) el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-    setTimeout(function () { if (touring) say(s[1], 4600); }, reduce ? 50 : 700);
-    timers.tour = setTimeout(tourStep, 6200);
+    if (tourI >= TOUR.length) { endTour(true); return; }
+    var s = TOUR[tourI++], el = document.querySelector(s[0]);
+    if (!el) { tourStep(); return; }
+    el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+    setTimeout(function () { if (touring) { showSpot(el); say(s[1], 5200); } }, reduce ? 50 : 650);
+    timers.tour = setTimeout(tourStep, 6800);
   }
-  function startTour() { touring = true; tourI = 0; say("Hold my fish. Tour time! I'll scroll, you stare.", 3200); timers.tour = setTimeout(tourStep, 2200); }
-  function stopTour() { touring = false; clearTimeout(timers.tour); }
+  function startTour() { touring = true; tourI = 0; say("Hold my fish. Tour time! I'll scroll, you stare. Click anywhere to stop.", 3600); timers.tour = setTimeout(tourStep, 2600); }
+  function endTour(done) {
+    touring = false; clearTimeout(timers.tour); hideSpot();
+    if (done) { say('That is the tour! Tip me in treats. Or just hire him.', 5000); Ach.unlock('tour'); }
+  }
+  function stopTour() { if (touring) endTour(false); }
 
   function act(a) {
     closeMenu();

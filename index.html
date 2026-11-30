@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
   <div class="wrap">
@@ -233,6 +233,28 @@
           </div>
         </section>
 
+      <section class="band" id="tuning">
+          <h2 class="band-title">Tune a live game</h2>
+          <p class="tune-lead">This is what data-driven config means. Change a value and the game changes straight away: no rebuild, no store update. Try to keep the hero alive.</p>
+          <div class="tune">
+            <div class="tune-stage">
+              <canvas width="640" height="360" role="img" aria-label="Arena demo: a hero automatically shoots enemies that walk towards it. The sliders change how the game plays."></canvas>
+              <p class="tune-hud"><span>Alive <b data-o="alive">0</b></span><span>Kills/min <b data-o="kills">0</b></span><span>Coins/min <b data-o="coins">0</b></span><span>Overruns <b data-o="over">0</b></span><span>Hero HP <b data-o="hp">100</b></span></p>
+            </div>
+            <div class="tune-panel">
+              <div class="tune-presets" role="group" aria-label="Presets"><button type="button" class="pz-btn" data-preset="easy" aria-pressed="false">Easy</button><button type="button" class="pz-btn" data-preset="balanced" aria-pressed="true">Balanced</button><button type="button" class="pz-btn" data-preset="hard" aria-pressed="false">Hard</button><button type="button" class="pz-btn" data-preset="chaos" aria-pressed="false">Chaos</button></div>
+              <label class="tune-row"><span class="tune-name">Enemy health</span><output>4</output><input type="range" name="enemyHp" min="1" max="12" step="1" value="4"></label>
+              <label class="tune-row"><span class="tune-name">Enemy speed</span><output>55</output><input type="range" name="enemySpeed" min="20" max="140" step="5" value="55"></label>
+              <label class="tune-row"><span class="tune-name">Spawn rate</span><output>1.2</output><input type="range" name="spawnRate" min="0.3" max="5" step="0.1" value="1.2"></label>
+              <label class="tune-row"><span class="tune-name">Hero damage</span><output>2</output><input type="range" name="heroDamage" min="1" max="6" step="1" value="2"></label>
+              <label class="tune-row"><span class="tune-name">Coin drop chance</span><output>60%</output><input type="range" name="coinDropChance" min="0" max="100" step="5" value="60"></label>
+              <pre class="tune-json" aria-label="Live config"></pre>
+              <p class="tune-foot">Client builds needed: <b>0</b> &middot; Config pushes: <b data-o="pushes">0</b></p>
+              <button type="button" class="pz-btn tune-run">Pause demo</button>
+            </div>
+          </div>
+        </section>
+
       <section class="band" id="websites">
           <h2 class="band-title">Websites I built</h2>
           <div class="tools tools--two">
@@ -423,6 +445,8 @@
   <script src="app.js"></script>
   <script src="fun.js"></script>
   <script src="puzzle.js"></script>
+  <script src="tune.js"></script>
+  <script src="cards.js"></script>
   <script src="cat.js"></script>
 </body>
 </html>

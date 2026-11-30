@@ -749,3 +749,48 @@ li:hover > .game-icon { transform: translateY(-3px) rotate(-2deg); box-shadow: 0
 .cat-call:hover { background: var(--data); }
 @media (max-width: 560px) { .cat { left: 2px; bottom: 50px; width: 76px; } .cat-body { width: 76px; height: 76px; } .cat-bubble { left: 66px; bottom: 50px; } .cat-menu { left: 56px; bottom: 44px; } .ach-panel { bottom: 134px; } }
 @media (prefers-reduced-motion: reduce) { .cat-tail, .cat-head, .cat .eye, .cat-bubble.is-in, .cat.is-jump .cat-body { animation: none; } }
+
+/* game cards */
+.games .game-icon[role="button"] { cursor: pointer; transition: transform .25s cubic-bezier(.3, 1.5, .5, 1); }
+.games .game-icon[role="button"]:hover, .games .game-icon[role="button"]:focus-visible { transform: rotate(-4deg) scale(1.07); }
+.game-more { display: block; margin-top: 8px; padding: 0; border: 0; background: none; cursor: pointer; color: var(--red); font: 800 12px/1 var(--sans); text-transform: uppercase; letter-spacing: .08em; text-align: left; }
+.game-more:hover { text-decoration: underline; text-underline-offset: 3px; }
+.gcard { width: min(560px, 94vw); }
+.gc-body { display: flex; gap: 16px; padding: 16px; align-items: center; }
+.gc-icon { flex: none; width: 96px; height: 96px; object-fit: cover; border-radius: var(--radius-sm); box-shadow: 0 0 0 2px var(--ink); }
+.gc-lead { margin: 0 0 8px; font: 700 17px/1.35 var(--sans); }
+.gc-meta { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; margin: 0; font: 600 13px/1.4 var(--sans); }
+.gc-meta dt { text-transform: uppercase; letter-spacing: .06em; color: var(--soft); font-weight: 800; font-size: 11px; padding-top: 2px; }
+.gc-meta dd { margin: 0; }
+.gc-more { padding: 0 16px 16px; }
+.gc-more h3 { margin: 0 0 8px; font: 800 12px/1 var(--sans); text-transform: uppercase; letter-spacing: .08em; color: var(--soft); }
+.gc-more ul { margin: 0 0 12px; padding-left: 20px; font-size: 16px; line-height: 1.45; }
+.gc-more li { margin-bottom: 6px; }
+.gc-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
+.gc-chips span { padding: 5px 9px; border-radius: 99px; background: var(--data); color: #14110d; font: 800 11px/1 var(--sans); text-transform: uppercase; letter-spacing: .06em; }
+.gc-more .btn { display: inline-block; width: auto; padding: 12px 18px; }
+@media (max-width: 480px) { .gc-body { flex-direction: column; align-items: flex-start; } }
+
+/* tuning demo */
+.tune-lead { max-width: 60ch; margin: 0 0 22px; font: 400 18px/1.55 var(--serif); }
+.tune { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.tune-stage { border-radius: var(--radius); overflow: hidden; box-shadow: inset 0 0 0 2px var(--ink); }
+.tune-stage canvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; box-shadow: 0 0 0 2px var(--ink); }
+.tune-hud { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; padding: 10px 14px; background: var(--data); color: #14110d; font: 800 12px/1 var(--sans); text-transform: uppercase; letter-spacing: .06em; }
+.tune-hud b { font-size: 15px; margin-left: 4px; font-variant-numeric: tabular-nums; }
+.tune-panel { display: grid; gap: 14px; }
+.tune-presets { display: flex; gap: 8px; flex-wrap: wrap; }
+.tune-presets .pz-btn[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.tune-row { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: baseline; font-family: var(--sans); }
+.tune-name { font: 800 12px/1 var(--sans); text-transform: uppercase; letter-spacing: .07em; }
+.tune-row output { font: 900 16px/1 var(--sans); font-variant-numeric: tabular-nums; }
+.tune-row input { grid-column: 1 / -1; width: 100%; accent-color: var(--red-bg); height: 28px; cursor: pointer; }
+.tune-json { margin: 0; padding: 12px 14px; border-radius: var(--radius-sm); box-shadow: inset 0 0 0 1px var(--holder-line); background: var(--holder-bg); font: 500 13px/1.5 ui-monospace, Consolas, monospace; overflow-x: auto; }
+.tune-foot { margin: 0; font: 700 13px/1.4 var(--sans); color: var(--soft); }
+.tune-foot b { color: var(--ink); }
+.tune-run { justify-self: start; }
+@media (max-width: 900px) { .tune { grid-template-columns: minmax(0, 1fr); } }
+
+/* cat tour spotlight */
+.spot { position: fixed; z-index: 38; pointer-events: none; border-radius: 14px; box-shadow: 0 0 0 9999px rgba(20, 17, 13, .66), 0 0 0 3px var(--data); opacity: 0; transition: opacity .35s; }
+.spot.is-on { opacity: 1; }
