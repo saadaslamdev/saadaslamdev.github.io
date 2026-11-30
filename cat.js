@@ -24,6 +24,7 @@ var Cat = (function () {
     tools:      'Config without rebuilds? Finally, a tweak that does not need me to knock something over.',
     websites:   'He builds websites too. I built a hairball once. Different skillset.',
     arcade:     'The arcade! Press a button. Go on. I dare you. I will watch.',
+    connect:    'A map of how it all fits together. Like my territory map, but with fewer scratch marks.',
     tuning:     'Sliders! Nerf the enemies. Buff the cat. For balance.',
     experience: 'Five years of shipping live games. I have shipped a hairball. Less impressive.',
     contact:    'Hire him! If you do, I get treats. Allegedly.'
@@ -63,6 +64,7 @@ var Cat = (function () {
       '<div class="cat-bubble" role="status" aria-live="polite" hidden></div>' +
       '<div class="cat-menu" hidden>' +
         '<button type="button" data-a="tour">Give me the tour</button>' +
+        '<button type="button" data-a="hurry">I am in a hurry</button>' +
         '<button type="button" data-a="surf">Play Wave Rider</button>' +
         '<button type="button" data-a="puzzle">Patch the pipeline</button>' +
         '<button type="button" data-a="joke">Tell me a joke</button>' +
@@ -159,10 +161,11 @@ var Cat = (function () {
     ['.stat-strip', 'Stop one: the numbers. 1M+ downloads on El Patron, 20,000+ players on Tollan.'],
     ['#games .era', 'Stop two: the games he shipped. Click an icon for the full story.'],
     ['#tools .tool', 'Stop three: the systems behind live games. Combat, config, backends.'],
-    ['#tuning .tune', 'Stop four: a live tuning demo. Move a slider. Break the game. It is fine.'],
-    ['#websites .tools', 'Stop five: sites he built for real clients. They are live, go click.'],
-    ['#arcade .tools', 'Stop six: the arcade. Mini-games, because he is a gameplay engineer, obviously.'],
-    ['#experience .role', 'Stop seven: the work history. Long. Impressive. No cat-related incidents.'],
+    ['#connect .map', 'Stop four: how the pieces connect. Click a block, I will wait.'],
+    ['#tuning .tune', 'Stop five: a live tuning demo. Move a slider. Break the game. It is fine.'],
+    ['#websites .tools', 'Stop six: sites he built for real clients. They are live, go click.'],
+    ['#arcade .tools', 'Stop seven: the arcade. Mini-games, because he is a gameplay engineer, obviously.'],
+    ['#experience .role', 'Stop eight: the work history. Long. Impressive. No cat-related incidents.'],
     ['.close-cta', 'Final stop: say hi. Tell him Marmalade sent you.']
   ];
   var tourI = 0, spot = null, spotEl = null, spotRaf = 0;
@@ -202,6 +205,7 @@ var Cat = (function () {
   function act(a) {
     closeMenu();
     if (a === 'tour') startTour();
+    else if (a === 'hurry') { var on = Recruiter.toggle(); say(on ? 'Say no more. Essentials only. I will be quiet. (I will not.)' : 'Back to the full experience. Welcome back!', 3600); }
     else if (a === 'surf') { say('Rocks are scary. Jump over them. I believe in you.', 2500); setTimeout(function () { Game.open(); }, 500); }
     else if (a === 'puzzle') { say('Pipes! Like plumbing, but with fewer wet cats.', 2500); setTimeout(function () { Puzzle.open(); }, 500); }
     else if (a === 'joke') say(pick(JOKES), 7500);

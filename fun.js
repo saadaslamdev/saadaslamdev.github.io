@@ -18,7 +18,8 @@ var Ach = (function () {
     { id: 'cat',     name: 'Cat person',    hint: 'Pet the ginger cat a few times' },
     { id: 'tune',    name: 'Live ops',      hint: 'Change a value in the tuning demo' },
     { id: 'cards',   name: 'Collector',     hint: 'Open a game card' },
-    { id: 'tour',    name: 'Tourist',       hint: 'Finish the cat tour' }
+    { id: 'tour',    name: 'Tourist',       hint: 'Finish the cat tour' },
+    { id: 'map',     name: 'Systems thinker', hint: 'Click a block in the systems map' }
   ];
   var KEY = 'achievements.v1', got = {};
   try { got = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { got = {}; }

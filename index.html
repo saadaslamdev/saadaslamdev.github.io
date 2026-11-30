@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body>
   <div class="wrap">
@@ -46,6 +46,7 @@
           <p class="deck">At Tollan Universe I build gameplay in Unity and the Next.js platform around it. I also teach
             programming and game development labs at IQRA University.</p>
           <p class="byline">Gameplay Engineer · Unity · C# · Remote</p>
+          <p class="rec-offer"><button type="button" class="rec-toggle" data-recruiter>Short on time? See the 30-second version</button></p>
         </div>
 
         <figure class="spread-art">
@@ -230,6 +231,24 @@
                 <p class="tool-desc">Real-time data, cloud storage and analytics wired in to support live content at scale.</p>
               </div>
             </article>
+          </div>
+        </section>
+
+      <section class="band" id="connect">
+          <h2 class="band-title">How the pieces connect</h2>
+          <p class="tune-lead">Live games are systems talking to each other. Click a block to see what it does and what it touches.</p>
+          <div class="map">
+            <div class="map-grid">
+              <svg class="map-lines" aria-hidden="true"></svg>
+              <button type="button" class="map-node" data-n="config" aria-pressed="false"><b>Live game config</b><small>C# &middot; JSON</small></button>
+              <button type="button" class="map-node" data-n="backends" aria-pressed="false"><b>Backends</b><small>Firebase &middot; AWS &middot; Supabase</small></button>
+              <button type="button" class="map-node" data-n="combat" aria-pressed="false"><b>Combat &amp; progression</b><small>Unity &middot; C#</small></button>
+              <button type="button" class="map-node" data-n="reactive" aria-pressed="false"><b>Reactive architecture</b><small>UniRx &middot; Observables</small></button>
+              <button type="button" class="map-node" data-n="content" aria-pressed="false"><b>Live content</b><small>Unity &middot; VFX &middot; UI</small></button>
+              <button type="button" class="map-node" data-n="players" aria-pressed="false"><b>Players</b><small>1M+ downloads &middot; 20,000+ active</small></button>
+              <button type="button" class="map-node" data-n="companion" aria-pressed="false"><b>Companion web platform</b><small>Next.js &middot; React &middot; Web3</small></button>
+            </div>
+            <div class="map-detail" role="region" aria-live="polite" aria-label="Selected block"></div>
           </div>
         </section>
 
@@ -446,6 +465,7 @@
   <script src="fun.js"></script>
   <script src="puzzle.js"></script>
   <script src="tune.js"></script>
+  <script src="extras.js"></script>
   <script src="cards.js"></script>
   <script src="cat.js"></script>
 </body>
