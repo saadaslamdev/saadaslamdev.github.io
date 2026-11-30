@@ -1,4 +1,4 @@
-// Adrak, a ginger cat who "assists" with the site. Scripted, not an AI: she reacts to what you do, tells bad
+// Adrakk, a ginger cat who "assists" with the site. Scripted, not an AI: she reacts to what you do, tells bad
 // jokes, gives a tour, opens the games and falls asleep if you ignore her.
 var Cat = (function () {
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -25,7 +25,7 @@ var Cat = (function () {
     websites:   'He builds websites too. I built a hairball once. Different skillset.',
     arcade:     'The arcade! Press a button. Go on. I dare you. I will watch.',
     connect:    'A map of how it all fits together. Like my territory map, but with fewer scratch marks.',
-    tuning:     'Sliders! Nerf the enemies. Buff the ginger cat. For balance.',
+    tuning:     'Sliders! Nerf the enemies. Buff Adrakk. For balance.',
     experience: 'Five years of shipping live games. I have shipped a hairball. Less impressive.',
     contact:    'Hire him! If you do, I get treats. Allegedly.'
   };
@@ -60,7 +60,7 @@ var Cat = (function () {
   function build() {
     root = document.createElement('div'); root.className = 'cat'; root.hidden = gone;
     root.innerHTML =
-      '<button type="button" class="cat-body" aria-haspopup="true" aria-expanded="false" aria-label="Adrak the ginger cat, site assistant. Open her menu">' + SVG + '<span class="cat-zzz" aria-hidden="true">z z z</span></button>' +
+      '<button type="button" class="cat-body" aria-haspopup="true" aria-expanded="false" aria-label="Adrakk, site assistant. Open her menu">' + SVG + '<span class="cat-zzz" aria-hidden="true">z z z</span></button>' +
       '<div class="cat-bubble" role="status" aria-live="polite" hidden></div>' +
       '<div class="cat-menu" hidden>' +
         '<button type="button" data-a="tour">Give me the tour</button>' +
@@ -68,13 +68,13 @@ var Cat = (function () {
         '<button type="button" data-a="surf">Play Wave Rider</button>' +
         '<button type="button" data-a="puzzle">Patch the pipeline</button>' +
         '<button type="button" data-a="joke">Tell me a joke</button>' +
-        '<button type="button" data-a="pet">Pet the ginger cat</button>' +
+        '<button type="button" data-a="pet">Pet Adrakk</button>' +
         '<button type="button" data-a="hire">Hire Saad</button>' +
-        '<button type="button" data-a="shoo" class="cat-shoo">Shoo, ginger cat</button>' +
+        '<button type="button" data-a="shoo" class="cat-shoo">Shoo, Adrakk</button>' +
       '</div>';
     document.body.appendChild(root);
     call = document.createElement('button');
-    call.type = 'button'; call.className = 'cat-call'; call.hidden = !gone; call.setAttribute('aria-label', 'Call the ginger cat back');
+    call.type = 'button'; call.className = 'cat-call'; call.hidden = !gone; call.setAttribute('aria-label', 'Call Adrakk back');
     call.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16" rx="5" ry="4.2"/><circle cx="5.5" cy="10.5" r="2.2"/><circle cx="9.5" cy="6.5" r="2.2"/><circle cx="14.5" cy="6.5" r="2.2"/><circle cx="18.5" cy="10.5" r="2.2"/></svg>';
     document.body.appendChild(call);
     bubble = root.querySelector('.cat-bubble'); menu = root.querySelector('.cat-menu'); eyes = root.querySelector('.cat-eyes');
@@ -121,7 +121,7 @@ var Cat = (function () {
     });
 
     if (!gone && !ss('cat.hi')) setTimeout(function () {
-      ss('cat.hi', '1'); say("Mrrp! I'm Adrak, Saad's assistant. It means ginger. Yes, I am named after a vegetable. I mostly nap, but I can help. Click me!", 7000);
+      ss('cat.hi', '1'); say("Mrrp! I'm Adrakk, Saad's assistant. My name means ginger. Yes, I am named after a vegetable. I mostly nap, but I can help. Click me!", 7000);
     }, 3500);
   }
 
@@ -165,8 +165,8 @@ var Cat = (function () {
     ['#tuning .tune', 'Stop five: a live tuning demo. Move a slider. Break the game. It is fine.'],
     ['#websites .tools', 'Stop six: sites he built for real clients. They are live, go click.'],
     ['#arcade .tools', 'Stop seven: the arcade. Mini-games, because he is a gameplay engineer, obviously.'],
-    ['#experience .role', 'Stop eight: the work history. Long. Impressive. No ginger-cat-related incidents.'],
-    ['.close-cta', 'Final stop: say hi. Tell him Adrak sent you.']
+    ['#experience .role', 'Stop eight: the work history. Long. Impressive. No Adrakk-related incidents.'],
+    ['.close-cta', 'Final stop: say hi. Tell him Adrakk sent you.']
   ];
   var tourI = 0, spot = null, spotEl = null, spotRaf = 0;
   function trackSpot() {

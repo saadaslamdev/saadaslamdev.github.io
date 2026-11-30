@@ -128,7 +128,7 @@ var Puzzle = (function () {
       statusEl.textContent = (last ? 'All levels clear! ' : 'Deployed! ') + 'Solved in ' + moves + ' moves, ' + secs + 's. Live ops are green.';
       gridEl.classList.add('is-won'); nextBtn.hidden = last; hintBtn.hidden = true;
       Ach.unlock('puzzle');
-      if (window.Cat && Cat.say) Cat.say(last ? 'Three for three. I would hire you. I have no budget. I am a ginger cat.' : 'Pipeline fixed! I knocked something off the desk to celebrate.');
+      if (window.Cat && Cat.say) Cat.say(last ? 'Three for three. I would hire you. I have no budget. I am Adrakk.' : 'Pipeline fixed! I knocked something off the desk to celebrate.');
     } else {
       gridEl.classList.remove('is-won');
       statusEl.textContent = moves ? moves + ' moves. ' + (f.lit['0,' + srcRow] ? 'The signal is moving, keep going.' : 'Nothing is connected to CONFIG yet.') : 'Turn the pieces to carry the signal across.';

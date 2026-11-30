@@ -139,7 +139,7 @@
       out.alive.textContent = enemies.length; out.kills.textContent = perMin(killLog); out.coins.textContent = perMin(coinLog);
       out.over.textContent = overruns; out.hp.textContent = Math.max(0, Math.round(hp));
     }
-    if (overruns === 1 && overT > 1.5) say('Overrun! Nerf the enemies. Or buff the ginger cat. For balance.');
+    if (overruns === 1 && overT > 1.5) say('Overrun! Nerf the enemies. Or buff Adrakk. For balance.');
   }
 
   // ---- drawing ----------------------------------------------------------------------------------------------

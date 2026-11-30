@@ -701,7 +701,7 @@ li:hover > .game-icon { transform: translateY(-3px) rotate(-2deg); box-shadow: 0
 @media (max-width: 560px) { .pz-end { width: 46px; } .pz-pin { font-size: 9px; } .pz-stage { padding: 10px 6px; } }
 @media (prefers-reduced-motion: reduce) { .pz-rot { transition: none; } .pz-tile.is-hint, .pz-grid.is-won .p-in { animation: none; } }
 
-/* Adrak the ginger cat */
+/* Adrakk the ginger cat */
 .cat { position: fixed; left: 8px; bottom: 54px; z-index: 39; width: 96px; pointer-events: none; }
 .cat[hidden], .cat-call[hidden] { display: none; }
 .cat > * { pointer-events: auto; }
