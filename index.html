@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
   <div class="wrap">
@@ -259,6 +259,34 @@
           </div>
         </section>
 
+      <section class="band" id="arcade">
+          <h2 class="band-title">Arcade</h2>
+          <div class="tools tools--two">
+            <article class="tool">
+              <h3 class="tool-head">Wave Rider</h3>
+              <div class="tool-body">
+                <dl class="tool-spec">
+                  <dt>Type</dt><dd>Endless surfer</dd>
+                  <dt>Controls</dt><dd>Space, Up or tap</dd>
+                </dl>
+                <p class="tool-desc">A one-button surfing game in the spirit of the mini-games I built for live idle games. Jump the rocks, grab the coins, beat your best.</p>
+                <p class="tool-play"><button type="button" class="btn" data-play="surf">Play Wave Rider</button></p>
+              </div>
+            </article>
+            <article class="tool">
+              <h3 class="tool-head">Patch the Pipeline</h3>
+              <div class="tool-body">
+                <dl class="tool-spec">
+                  <dt>Type</dt><dd>Connect-the-pipes puzzle</dd>
+                  <dt>Levels</dt><dd>3, new layout each time</dd>
+                </dl>
+                <p class="tool-desc">Turn the pieces until the signal runs from CONFIG to PLAYERS, the way a live game's data reaches its players. Stuck? There is a hint button.</p>
+                <p class="tool-play"><button type="button" class="btn" data-play="puzzle">Play the puzzle</button></p>
+              </div>
+            </article>
+          </div>
+        </section>
+
       <section class="band" id="experience">
         <h2 class="band-title">Experience</h2>
 
@@ -394,5 +422,7 @@
 
   <script src="app.js"></script>
   <script src="fun.js"></script>
+  <script src="puzzle.js"></script>
+  <script src="cat.js"></script>
 </body>
 </html>

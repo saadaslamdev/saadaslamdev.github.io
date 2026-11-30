@@ -13,7 +13,9 @@ var Ach = (function () {
     { id: 'systems', name: 'Under the hood', hint: 'Look at the systems I built' },
     { id: 'contact', name: 'Final boss',    hint: 'Reach the end of the page' },
     { id: 'cheat',   name: 'Cheat code',    hint: 'There is a classic one. Or tap the photo three times' },
-    { id: 'surf',    name: 'Hang ten',      hint: 'Score 300 in the surf game' }
+    { id: 'surf',    name: 'Hang ten',      hint: 'Score 300 in the surf game' },
+    { id: 'puzzle',  name: 'Pipe dream',    hint: 'Solve a pipeline puzzle' },
+    { id: 'cat',     name: 'Cat person',    hint: 'Pet the ginger cat a few times' }
   ];
   var KEY = 'achievements.v1', got = {};
   try { got = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { got = {}; }
@@ -50,7 +52,7 @@ var Ach = (function () {
 
   function toast(a) {
     // the mini-game dialog sits in the browser's top layer, so toasts shown while it is open have to live inside it
-    var host = (Ach.dialog && Ach.dialog.open) ? Ach.dialog : document.body;
+    var host = document.querySelector('dialog[open]') || document.body;
     var box = host.querySelector(':scope > .ach-toasts');
     if (!box) {
       box = document.createElement('div'); box.className = 'ach-toasts';
@@ -69,9 +71,11 @@ var Ach = (function () {
     var a = LIST.filter(function (x) { return x.id === id; })[0];
     if (!a) return;
     got[id] = 1; save(); render(); toast(a);
+    listeners.forEach(function (fn) { try { fn(a, count(), LIST.length); } catch (e) { /* ignore */ } });
   }
+  var listeners = [];
   render();
-  return { unlock: unlock, dialog: null };
+  return { unlock: unlock, dialog: null, on: function (fn) { listeners.push(fn); } };
 })();
 
 // Page-level triggers
@@ -198,9 +202,11 @@ var Game = (function () {
     dlg = document.createElement('dialog');
     dlg.className = 'arcade'; dlg.setAttribute('aria-label', 'Wave Rider mini-game');
     dlg.innerHTML =
-      '<div class="arcade-bar"><b>Wave Rider</b><span>Space or tap to jump. Hold to jump higher.</span>' +
+      '<div class="arcade-bar"><b>Wave Rider</b><span>A surfing game</span>' +
       '<button type="button" class="arcade-x">Close</button></div>' +
+      '<ol class="arcade-how"><li><b>Start</b> with the START button, Space or a tap</li><li><b>Jump</b> over rocks with Space, Up or a tap</li><li><b>Hold</b> to jump higher, grab the coins</li></ol>' +
       '<canvas width="' + W + '" height="' + H + '" tabindex="0" aria-label="Surf game: press space or tap to jump over the rocks"></canvas>' +
+      '<button type="button" class="arcade-jump">Jump</button>' +
       '<p class="arcade-note">The jump has a little coyote time and input buffering, the same tricks I use in real games.</p>';
     document.body.appendChild(dlg);
     Ach.dialog = dlg;
@@ -220,6 +226,10 @@ var Game = (function () {
       if (e.key === ' ' || e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') held = false;
     });
     canvas.addEventListener('pointerdown', function (e) { e.preventDefault(); canvas.focus(); press(); });
+    var jumpBtn = dlg.querySelector('.arcade-jump');
+    jumpBtn.addEventListener('pointerdown', function (e) { e.preventDefault(); press(); });
+    jumpBtn.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); press(); } });
+    jumpBtn.addEventListener('keyup', function (e) { if (e.key === 'Enter') held = false; });
     window.addEventListener('pointerup', function () { held = false; });
   }
 
@@ -349,11 +359,22 @@ var Game = (function () {
     ctx.textAlign = 'left'; ctx.fillText('SCORE ' + score, 16, 14);
     ctx.fillText('BEST ' + best, 16, 36);
     ctx.textAlign = 'center';
-    if (st === 'ready') { ctx.font = '900 22px Archivo, system-ui, sans-serif'; ctx.fillText('SPACE OR TAP TO SURF', W / 2, 130); }
-    if (st === 'over') {
-      ctx.font = '900 30px Archivo, system-ui, sans-serif'; ctx.fillText('WIPEOUT', W / 2, 108);
-      ctx.font = '800 16px Archivo, system-ui, sans-serif'; ctx.fillText('SCORE ' + score + (score >= best && score > 0 ? '  ·  NEW BEST' : ''), W / 2, 146);
-      ctx.fillText('SPACE OR TAP TO RETRY', W / 2, 172);
+    if (st === 'ready' || st === 'over') {
+      var pulse = 1 + Math.sin(t * 5) * 0.025, by = st === 'over' ? 150 : 112;
+      if (st === 'over') {
+        ctx.font = '900 30px Archivo, system-ui, sans-serif'; ctx.fillStyle = col.ink; ctx.fillText('WIPEOUT', W / 2, 72);
+        ctx.font = '800 16px Archivo, system-ui, sans-serif'; ctx.fillText('SCORE ' + score + (score >= best && score > 0 ? '  ·  NEW BEST' : ''), W / 2, 114);
+      }
+      ctx.save(); ctx.translate(W / 2, by + 26); ctx.scale(pulse, pulse);
+      ctx.fillStyle = LIME; ctx.strokeStyle = col.ink; ctx.lineWidth = 3;
+      ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(-112, -26, 224, 52, 10); else ctx.rect(-112, -26, 224, 52);
+      ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#14110d'; ctx.textBaseline = 'middle';
+      ctx.beginPath(); ctx.moveTo(-84, -9); ctx.lineTo(-84, 9); ctx.lineTo(-69, 0); ctx.closePath(); ctx.fill();   // play triangle
+      ctx.font = '900 22px Archivo, system-ui, sans-serif'; ctx.fillText(st === 'over' ? 'PLAY AGAIN' : 'START', 8, 1);
+      ctx.restore(); ctx.textBaseline = 'top';
+      ctx.fillStyle = col.ink; ctx.font = '700 13px Archivo, system-ui, sans-serif';
+      ctx.fillText('or press Space', W / 2, by + 66);
     }
   }
 
@@ -386,3 +407,8 @@ var Game = (function () {
     } else pos = (k === seq[0]) ? 1 : 0;
   });
 })();
+
+// Visible "Play" buttons in the page open the game
+document.querySelectorAll('[data-play="surf"]').forEach(function (b) {
+  b.addEventListener('click', function () { Game.open(); });
+});
