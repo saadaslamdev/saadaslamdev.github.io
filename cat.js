@@ -1,4 +1,4 @@
-// Marmalade, a ginger cat who "assists" with the site. Scripted, not an AI: she reacts to what you do, tells bad
+// Adrak, a ginger cat who "assists" with the site. Scripted, not an AI: she reacts to what you do, tells bad
 // jokes, gives a tour, opens the games and falls asleep if you ignore her.
 var Cat = (function () {
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -60,7 +60,7 @@ var Cat = (function () {
   function build() {
     root = document.createElement('div'); root.className = 'cat'; root.hidden = gone;
     root.innerHTML =
-      '<button type="button" class="cat-body" aria-haspopup="true" aria-expanded="false" aria-label="Marmalade the ginger cat, site assistant. Open her menu">' + SVG + '<span class="cat-zzz" aria-hidden="true">z z z</span></button>' +
+      '<button type="button" class="cat-body" aria-haspopup="true" aria-expanded="false" aria-label="Adrak the ginger cat, site assistant. Open her menu">' + SVG + '<span class="cat-zzz" aria-hidden="true">z z z</span></button>' +
       '<div class="cat-bubble" role="status" aria-live="polite" hidden></div>' +
       '<div class="cat-menu" hidden>' +
         '<button type="button" data-a="tour">Give me the tour</button>' +
@@ -121,7 +121,7 @@ var Cat = (function () {
     });
 
     if (!gone && !ss('cat.hi')) setTimeout(function () {
-      ss('cat.hi', '1'); say("Mrrp! I'm Marmalade, Saad's assistant. I mostly nap, but I can help. Click me!", 7000);
+      ss('cat.hi', '1'); say("Mrrp! I'm Adrak, Saad's assistant. It means ginger. Yes, I am named after a vegetable. I mostly nap, but I can help. Click me!", 7000);
     }, 3500);
   }
 
@@ -166,7 +166,7 @@ var Cat = (function () {
     ['#websites .tools', 'Stop six: sites he built for real clients. They are live, go click.'],
     ['#arcade .tools', 'Stop seven: the arcade. Mini-games, because he is a gameplay engineer, obviously.'],
     ['#experience .role', 'Stop eight: the work history. Long. Impressive. No cat-related incidents.'],
-    ['.close-cta', 'Final stop: say hi. Tell him Marmalade sent you.']
+    ['.close-cta', 'Final stop: say hi. Tell him Adrak sent you.']
   ];
   var tourI = 0, spot = null, spotEl = null, spotRaf = 0;
   function trackSpot() {
