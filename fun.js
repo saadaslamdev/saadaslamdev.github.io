@@ -15,10 +15,10 @@ var Ach = (function () {
     { id: 'cheat',   name: 'Cheat code',    hint: 'There is a classic one. Or tap the photo three times' },
     { id: 'surf',    name: 'Hang ten',      hint: 'Score 300 in the surf game' },
     { id: 'puzzle',  name: 'Pipe dream',    hint: 'Solve a pipeline puzzle' },
-    { id: 'cat',     name: 'Cat person',    hint: 'Pet the ginger cat a few times' },
+    { id: 'cat',     name: 'Ginger cat person',    hint: 'Pet the ginger cat a few times' },
     { id: 'tune',    name: 'Live ops',      hint: 'Change a value in the tuning demo' },
     { id: 'cards',   name: 'Collector',     hint: 'Open a game card' },
-    { id: 'tour',    name: 'Tourist',       hint: 'Finish the cat tour' },
+    { id: 'tour',    name: 'Tourist',       hint: 'Finish the ginger cat tour' },
     { id: 'map',     name: 'Systems thinker', hint: 'Click a block in the systems map' }
   ];
   var KEY = 'achievements.v1', got = {};

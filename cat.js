@@ -25,7 +25,7 @@ var Cat = (function () {
     websites:   'He builds websites too. I built a hairball once. Different skillset.',
     arcade:     'The arcade! Press a button. Go on. I dare you. I will watch.',
     connect:    'A map of how it all fits together. Like my territory map, but with fewer scratch marks.',
-    tuning:     'Sliders! Nerf the enemies. Buff the cat. For balance.',
+    tuning:     'Sliders! Nerf the enemies. Buff the ginger cat. For balance.',
     experience: 'Five years of shipping live games. I have shipped a hairball. Less impressive.',
     contact:    'Hire him! If you do, I get treats. Allegedly.'
   };
@@ -68,13 +68,13 @@ var Cat = (function () {
         '<button type="button" data-a="surf">Play Wave Rider</button>' +
         '<button type="button" data-a="puzzle">Patch the pipeline</button>' +
         '<button type="button" data-a="joke">Tell me a joke</button>' +
-        '<button type="button" data-a="pet">Pet the cat</button>' +
+        '<button type="button" data-a="pet">Pet the ginger cat</button>' +
         '<button type="button" data-a="hire">Hire Saad</button>' +
-        '<button type="button" data-a="shoo" class="cat-shoo">Shoo, cat</button>' +
+        '<button type="button" data-a="shoo" class="cat-shoo">Shoo, ginger cat</button>' +
       '</div>';
     document.body.appendChild(root);
     call = document.createElement('button');
-    call.type = 'button'; call.className = 'cat-call'; call.hidden = !gone; call.setAttribute('aria-label', 'Call the cat back');
+    call.type = 'button'; call.className = 'cat-call'; call.hidden = !gone; call.setAttribute('aria-label', 'Call the ginger cat back');
     call.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16" rx="5" ry="4.2"/><circle cx="5.5" cy="10.5" r="2.2"/><circle cx="9.5" cy="6.5" r="2.2"/><circle cx="14.5" cy="6.5" r="2.2"/><circle cx="18.5" cy="10.5" r="2.2"/></svg>';
     document.body.appendChild(call);
     bubble = root.querySelector('.cat-bubble'); menu = root.querySelector('.cat-menu'); eyes = root.querySelector('.cat-eyes');
@@ -165,7 +165,7 @@ var Cat = (function () {
     ['#tuning .tune', 'Stop five: a live tuning demo. Move a slider. Break the game. It is fine.'],
     ['#websites .tools', 'Stop six: sites he built for real clients. They are live, go click.'],
     ['#arcade .tools', 'Stop seven: the arcade. Mini-games, because he is a gameplay engineer, obviously.'],
-    ['#experience .role', 'Stop eight: the work history. Long. Impressive. No cat-related incidents.'],
+    ['#experience .role', 'Stop eight: the work history. Long. Impressive. No ginger-cat-related incidents.'],
     ['.close-cta', 'Final stop: say hi. Tell him Adrak sent you.']
   ];
   var tourI = 0, spot = null, spotEl = null, spotRaf = 0;
