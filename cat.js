@@ -26,6 +26,7 @@ var Cat = (function () {
     arcade:     'The arcade! Press a button. Go on. I dare you. I will watch.',
     connect:    'A map of how it all fits together. Like my territory map, but with fewer scratch marks.',
     tuning:     'Sliders! Nerf the enemies. Buff Adrakk. For balance.',
+    workflow:   'Saad works with AI agents. I work with naps. We both plan before we pounce.',
     experience: 'Five years of shipping live games. I have shipped a hairball. Less impressive.',
     contact:    'Hire him! If you do, I get treats. Allegedly.'
   };

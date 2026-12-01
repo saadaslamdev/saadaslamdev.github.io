@@ -851,3 +851,5 @@ li:hover > .game-icon { transform: translateY(-3px) rotate(-2deg); box-shadow: 0
 .recruiter #genres, .recruiter #tools, .recruiter #connect, .recruiter #tuning, .recruiter #websites, .recruiter #arcade,
 .recruiter .ach-pill, .recruiter .ach-panel, .recruiter .cat, .recruiter .cat-call,
 .recruiter .folio-nav a[href="#genres"], .recruiter .folio-nav a[href="#tools"] { display: none !important; }
+
+.band-note { max-width: 62ch; margin: 0 0 28px; font-size: 19px; line-height: 1.5; }
