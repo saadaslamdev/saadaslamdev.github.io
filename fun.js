@@ -383,7 +383,7 @@ var Game = (function () {
   }
 
   function loop(ts) {
-    var dt = Math.min(0.033, (ts - lastTs) / 1000); lastTs = ts;
+    var dt = Math.min(0.033, Math.max(0, ts - lastTs) / 1000); lastTs = ts;
     update(dt); draw();
     raf = requestAnimationFrame(loop);
   }
